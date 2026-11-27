@@ -7,13 +7,12 @@ import { Platform } from 'react-native';
  * Default hosts:
  *  - iOS Simulator: http://localhost:8000/api
  *  - Android Emulator: http://10.0.2.2:8000/api
- *  - Physical Device (Expo Go): Replace with your development machine's LAN IP (e.g., http://192.168.1.X:8000/api)
+ *  - Physical devices: set EXPO_PUBLIC_API_URL to the backend origin
  */
 
 export const DEFAULT_API_HOST =
-  Platform.OS === 'android'
-    ? 'http://10.0.2.2:8000'
-    : 'http://localhost:8000';
+  process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, '') ||
+  (Platform.OS === 'android' ? 'http://10.0.2.2:8000' : 'http://localhost:8000');
 
 let customApiHost: string | null = null;
 let authToken: string | null = null;
